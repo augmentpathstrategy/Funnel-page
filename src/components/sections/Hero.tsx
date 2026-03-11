@@ -77,12 +77,12 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20 pointer-events-auto"
         >
-          <Button size="lg" className="w-full sm:w-auto group" onClick={() => document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })}>
-            Start Automating 
+          <Button size="lg" className="w-full sm:w-auto group" onClick={() => window.open('https://cal.com/augmentpathstrategy', '_blank')}>
+            Schedule Your Consultation Now 
             <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
           <Button variant="secondary" size="lg" className="w-full sm:w-auto" onClick={() => document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })}>
-            View Live Demo
+            Try the Live Demo
           </Button>
         </motion.div>
       </div>

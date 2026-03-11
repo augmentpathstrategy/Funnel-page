@@ -7,7 +7,7 @@ import { useNavigation } from '../../App';
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { currentPage, navigateTo } = useNavigation();
+  const { currentPage, navigateTo, openContactModal } = useNavigation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,6 +21,11 @@ export const Navbar: React.FC = () => {
     e.preventDefault();
     setMobileMenuOpen(false);
     
+    if (targetId === 'contact') {
+      openContactModal();
+      return;
+    }
+
     // Clean up the ID
     const id = targetId.replace('#', '');
     
@@ -78,7 +83,6 @@ export const Navbar: React.FC = () => {
         <div className="hidden md:flex items-center gap-8">
           <a href="#features" onClick={(e) => handleNavigation(e, 'features')} className="text-sm text-secondary hover:text-white transition-colors">Features</a>
           <a href="#demo" onClick={(e) => handleNavigation(e, 'demo')} className="text-sm text-secondary hover:text-white transition-colors">Demo</a>
-          <a href="#pricing" onClick={(e) => handleNavigation(e, 'pricing')} className="text-sm text-secondary hover:text-white transition-colors">Pricing</a>
           <a href="#about" onClick={(e) => handleNavigation(e, 'about')} className="text-sm text-secondary hover:text-white transition-colors">About</a>
         </div>
 
@@ -99,7 +103,6 @@ export const Navbar: React.FC = () => {
         <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border p-6 flex flex-col gap-4 animate-in slide-in-from-top-2 shadow-2xl">
           <a href="#features" className="text-sm text-secondary hover:text-white" onClick={(e) => handleNavigation(e, 'features')}>Features</a>
           <a href="#demo" className="text-sm text-secondary hover:text-white" onClick={(e) => handleNavigation(e, 'demo')}>Demo</a>
-          <a href="#pricing" className="text-sm text-secondary hover:text-white" onClick={(e) => handleNavigation(e, 'pricing')}>Pricing</a>
           <a href="#about" className="text-sm text-secondary hover:text-white" onClick={(e) => handleNavigation(e, 'about')}>About</a>
           <div className="h-px bg-border my-2" />
           <Button variant="primary" className="justify-center" onClick={(e) => handleNavigation(e, 'contact')}>Contact Us</Button>

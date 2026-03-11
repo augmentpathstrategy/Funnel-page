@@ -15,11 +15,11 @@ export const FooterCTA: React.FC = () => {
           Join the agencies that are scaling faster by automating their lead response. Setup takes less than 15 minutes.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
-          <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-lg">
-            Start your 14-day free trial
+          <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-lg" onClick={() => window.open('https://cal.com/augmentpathstrategy', '_blank')}>
+            Schedule Your Consultation Now
           </Button>
-          <Button variant="outline" size="lg" className="w-full sm:w-auto h-14 px-8 text-lg">
-            Talk to sales
+          <Button variant="outline" size="lg" className="w-full sm:w-auto h-14 px-8 text-lg" onClick={() => document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })}>
+            Try the Live Demo
           </Button>
         </div>
         <p className="mt-8 text-sm text-gray-600">

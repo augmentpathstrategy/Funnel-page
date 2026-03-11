@@ -6,7 +6,6 @@ import { Features } from './components/sections/Features';
 import { SocialProof } from './components/sections/SocialProof';
 import { FooterCTA } from './components/sections/FooterCTA';
 import { DemoWidget } from './components/sections/DemoWidget';
-import { Pricing } from './components/sections/Pricing';
 import { WorkflowDemo } from './components/sections/WorkflowDemo';
 import { RoiCalculator } from './components/sections/RoiCalculator';
 import { Ecosystem } from './components/sections/Ecosystem';
@@ -14,20 +13,24 @@ import { Footer } from './components/ui/Footer';
 import { PrivacyPolicy } from './components/sections/PrivacyPolicy';
 import { TermsOfService } from './components/sections/TermsOfService';
 import { CookiePolicy } from './components/sections/CookiePolicy';
+import { ContactModal } from './components/ui/ContactModal';
 
 // Create a context for navigation
 export const NavigationContext = createContext<{
   currentPage: string;
   navigateTo: (page: string) => void;
+  openContactModal: () => void;
 }>({
   currentPage: 'home',
   navigateTo: () => {},
+  openContactModal: () => {},
 });
 
 export const useNavigation = () => useContext(NavigationContext);
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState('home');
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -38,10 +41,15 @@ const App: React.FC = () => {
     window.scrollTo(0, 0);
   };
 
+  const openContactModal = () => setIsContactModalOpen(true);
+  const closeContactModal = () => setIsContactModalOpen(false);
+
+  const contextValue = { currentPage, navigateTo, openContactModal };
+
   // Privacy Policy Page
   if (currentPage === 'privacy') {
     return (
-      <NavigationContext.Provider value={{ currentPage, navigateTo }}>
+      <NavigationContext.Provider value={contextValue}>
         <div className="min-h-screen bg-background text-white selection:bg-white/20">
           <Background />
           <Navbar />
@@ -49,6 +57,7 @@ const App: React.FC = () => {
             <PrivacyPolicy />
           </main>
           <Footer />
+          <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
         </div>
       </NavigationContext.Provider>
     );
@@ -57,7 +66,7 @@ const App: React.FC = () => {
   // Terms of Service Page
   if (currentPage === 'terms') {
     return (
-      <NavigationContext.Provider value={{ currentPage, navigateTo }}>
+      <NavigationContext.Provider value={contextValue}>
         <div className="min-h-screen bg-background text-white selection:bg-white/20">
           <Background />
           <Navbar />
@@ -65,6 +74,7 @@ const App: React.FC = () => {
             <TermsOfService />
           </main>
           <Footer />
+          <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
         </div>
       </NavigationContext.Provider>
     );
@@ -73,7 +83,7 @@ const App: React.FC = () => {
   // Cookie Policy Page
   if (currentPage === 'cookies') {
     return (
-      <NavigationContext.Provider value={{ currentPage, navigateTo }}>
+      <NavigationContext.Provider value={contextValue}>
         <div className="min-h-screen bg-background text-white selection:bg-white/20">
           <Background />
           <Navbar />
@@ -81,6 +91,7 @@ const App: React.FC = () => {
             <CookiePolicy />
           </main>
           <Footer />
+          <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
         </div>
       </NavigationContext.Provider>
     );
@@ -88,7 +99,7 @@ const App: React.FC = () => {
 
   // Main Home Page
   return (
-    <NavigationContext.Provider value={{ currentPage, navigateTo }}>
+    <NavigationContext.Provider value={contextValue}>
       <div className="min-h-screen bg-background text-white selection:bg-white/20">
         <Background />
         <Navbar />
@@ -116,11 +127,11 @@ const App: React.FC = () => {
           </section>
 
           <SocialProof />
-          <Pricing />
           <FooterCTA />
         </main>
 
         <Footer />
+        <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
       </div>
     </NavigationContext.Provider>
   );

@@ -5,10 +5,32 @@ import { useNavigation } from '../../App';
 
 export const Footer: React.FC = () => {
   const { navigateTo } = useNavigation();
+  const [email, setEmail] = React.useState('');
+  const [status, setStatus] = React.useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handleLogoClick = (e: React.MouseEvent) => {
     e.preventDefault();
     navigateTo('home');
+  };
+
+  const handleSubscribe = async () => {
+    if (!email) return;
+    setStatus('submitting');
+    try {
+      const response = await fetch('https://walkermusic.app.n8n.cloud/webhook/contact-us', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, message: 'New Subscriber Request', name: 'Subscriber' }),
+      });
+      if (!response.ok) throw new Error('Failed to subscribe');
+      setStatus('success');
+      setEmail('');
+      setTimeout(() => setStatus('idle'), 3000);
+    } catch (error) {
+      console.error(error);
+      setStatus('error');
+      setTimeout(() => setStatus('idle'), 3000);
+    }
   };
 
   return (
@@ -61,7 +83,6 @@ export const Footer: React.FC = () => {
             <h4 className="text-white font-semibold mb-6">Product</h4>
             <ul className="space-y-3">
               <FooterLink href="#features">Features</FooterLink>
-              <FooterLink href="#pricing">Pricing</FooterLink>
               <FooterLink href="#">Integrations</FooterLink>
               <FooterLink href="#">Changelog</FooterLink>
               <FooterLink href="#">API Docs</FooterLink>
@@ -97,12 +118,23 @@ export const Footer: React.FC = () => {
                <div className="flex flex-col gap-3">
                  <input 
                     type="email" 
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email" 
                     className="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-white/30 transition-colors placeholder:text-gray-600"
                  />
-                 <Button size="sm" variant="secondary" className="w-full justify-between group">
-                    Subscribe <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                 <Button 
+                    size="sm" 
+                    variant="secondary" 
+                    className="w-full justify-between group"
+                    onClick={handleSubscribe}
+                    disabled={status === 'submitting'}
+                 >
+                    {status === 'submitting' ? 'Subscribing...' : 'Subscribe'} 
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                  </Button>
+                 {status === 'success' && <span className="text-xs text-green-500">Subscribed successfully!</span>}
+                 {status === 'error' && <span className="text-xs text-red-500">Failed to subscribe.</span>}
                </div>
              </div>
              
@@ -132,10 +164,15 @@ export const Footer: React.FC = () => {
 };
 
 const FooterLink = ({ href, children, isNavigation = false }: { href: string, children?: React.ReactNode, isNavigation?: boolean }) => {
-  const { navigateTo } = useNavigation();
+  const { navigateTo, openContactModal } = useNavigation();
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (href === '#contact') {
+      openContactModal();
+      return;
+    }
+    
     if (isNavigation) {
       navigateTo(href);
     } else if (href.startsWith('/')) {

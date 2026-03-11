@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '../ui/Button';
-import { Send, Bot, User, RefreshCw } from 'lucide-react';
+import { Send, Bot, User, RefreshCw, PhoneCall, PhoneOff, Loader2 } from 'lucide-react';
+import Vapi from '@vapi-ai/web';
 import { cn, generateId } from '../../lib/utils';
 import { ChatMessage, MessageRole } from '../../types';
 import { generateBotReply } from '../../services/gemini';
@@ -12,7 +13,44 @@ export const DemoWidget: React.FC = () => {
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [callStatus, setCallStatus] = useState<'idle' | 'loading' | 'active'>('idle');
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const vapiRef = useRef<any>(null);
+
+  useEffect(() => {
+    const pubKey = import.meta.env.VITE_VAPI_PUBLIC_KEY;
+    if (pubKey) {
+      const vapi = new Vapi(pubKey);
+      vapiRef.current = vapi;
+
+      vapi.on('call-start', () => setCallStatus('active'));
+      vapi.on('call-end', () => setCallStatus('idle'));
+      vapi.on('error', (e) => {
+        console.error(e);
+        setCallStatus('idle');
+      });
+    }
+    
+    return () => {
+      if (vapiRef.current) {
+        vapiRef.current.stop();
+      }
+    };
+  }, []);
+
+  const toggleCall = async () => {
+    if (!vapiRef.current) {
+      alert("Voice call is not initialized. Check your Vapi API keys.");
+      return;
+    }
+
+    if (callStatus === 'active') {
+      vapiRef.current.stop();
+    } else {
+      setCallStatus('loading');
+      vapiRef.current.start(import.meta.env.VITE_VAPI_ASSISTANT_ID || "");
+    }
+  };
 
   // 3D Tilt Logic
   const x = useMotionValue(0);
@@ -116,9 +154,27 @@ export const DemoWidget: React.FC = () => {
               <span className="text-xs text-secondary">Powered by Google Gemini</span>
             </div>
           </div>
-          <button onClick={handleReset} className="text-xs text-secondary hover:text-white flex items-center gap-1 transition-colors">
-            <RefreshCw size={12} /> Reset
-          </button>
+          <div className="flex items-center gap-3 relative z-10">
+            <button 
+              onClick={toggleCall} 
+              disabled={callStatus === 'loading'}
+              className={cn(
+                "text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors border",
+                callStatus === 'active' 
+                  ? "bg-red-500/20 text-red-500 border-red-500/30 hover:bg-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]" 
+                  : "bg-green-500/10 text-green-400 border-green-500/20 hover:bg-green-500/20",
+                callStatus === 'loading' && "opacity-50 cursor-not-allowed"
+              )}
+            >
+              {callStatus === 'loading' ? <Loader2 size={12} className="animate-spin" /> : 
+               callStatus === 'active' ? <PhoneOff size={12} /> : <PhoneCall size={12} />}
+              {callStatus === 'loading' ? 'Connecting...' : 
+               callStatus === 'active' ? 'End Call' : 'Live Voice Call'}
+            </button>
+            <button onClick={handleReset} className="text-xs text-secondary hover:text-white flex items-center gap-1 transition-colors">
+              <RefreshCw size={12} /> Reset
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-black/20">

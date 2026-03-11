@@ -104,7 +104,10 @@ export const DemoWidget: React.FC = () => {
     setInputValue('');
     setIsTyping(true);
 
-    const history = messages.map(m => ({
+    // The Gemini API requires history to start with a 'user' message. 
+    // We slice(1) to skip our hardcoded initial bot greeting. 
+    // Since 'messages' is the state *before* adding the current user message, it represents the exact history.
+    const history = messages.slice(1).map(m => ({
       role: m.role === MessageRole.USER ? 'user' : 'model',
       parts: [{ text: m.text }]
     }));

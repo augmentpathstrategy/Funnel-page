@@ -155,23 +155,33 @@ export const DemoWidget: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center gap-3 relative z-10">
-            <button 
-              onClick={toggleCall} 
-              disabled={callStatus === 'loading'}
-              className={cn(
-                "text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors border",
-                callStatus === 'active' 
-                  ? "bg-red-500/20 text-red-500 border-red-500/30 hover:bg-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.3)]" 
-                  : "bg-green-500/10 text-green-400 border-green-500/20 hover:bg-green-500/20",
-                callStatus === 'loading' && "opacity-50 cursor-not-allowed"
+            {/* Highly Prominent Animated Voice Call Button */}
+            <div className="relative group">
+              {/* Outer glow pulse ring */}
+              {callStatus === 'idle' && (
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-green-500 to-emerald-400 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
               )}
-            >
-              {callStatus === 'loading' ? <Loader2 size={12} className="animate-spin" /> : 
-               callStatus === 'active' ? <PhoneOff size={12} /> : <PhoneCall size={12} />}
-              {callStatus === 'loading' ? 'Connecting...' : 
-               callStatus === 'active' ? 'End Call' : 'Live Voice Call'}
-            </button>
-            <button onClick={handleReset} className="text-xs text-secondary hover:text-white flex items-center gap-1 transition-colors">
+              
+              <button 
+                onClick={toggleCall} 
+                disabled={callStatus === 'loading'}
+                className={cn(
+                  "relative text-sm font-semibold flex items-center gap-2 px-6 py-2.5 rounded-full transition-all duration-300",
+                  callStatus === 'active' 
+                    ? "bg-red-500/20 text-red-500 border border-red-500/50 hover:bg-red-500/30 shadow-[0_0_20px_rgba(239,68,68,0.4)]" 
+                    : "bg-white text-black hover:bg-gray-100 hover:scale-105 shadow-[0_0_15px_rgba(255,255,255,0.3)]",
+                  callStatus === 'loading' && "opacity-50 cursor-not-allowed scale-100"
+                )}
+              >
+                {callStatus === 'loading' ? <Loader2 size={16} className="animate-spin" /> : 
+                 callStatus === 'active' ? <PhoneOff size={16} className="animate-pulse" /> : <PhoneCall size={16} className="animate-bounce" />}
+                 
+                {callStatus === 'loading' ? 'Connecting...' : 
+                 callStatus === 'active' ? 'End Live Call' : 'Test Voice Agent'}
+              </button>
+            </div>
+
+            <button onClick={handleReset} className="text-xs text-secondary hover:text-white flex items-center gap-1 transition-colors ml-2">
               <RefreshCw size={12} /> Reset
             </button>
           </div>

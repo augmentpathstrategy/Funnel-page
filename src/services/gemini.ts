@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // System instruction to simulate the agency bot
 const SYSTEM_INSTRUCTION = `
@@ -11,11 +11,15 @@ Your ultimate goal is to get their email address or phone number to schedule a c
 Do not act like a generic AI. Act like a helpful, efficient agency assistant.
 `;
 
-let aiClient: GoogleGenAI | null = null;
+let aiClient: GoogleGenerativeAI | null = null;
 
 export const getAIClient = () => {
   if (!aiClient) {
-    aiClient = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!apiKey) {
+      console.warn("Gemini API key is missing. Please add VITE_GEMINI_API_KEY to your Vercel Environment Variables.");
+    }
+    aiClient = new GoogleGenerativeAI(apiKey || 'dummy-key-to-prevent-crash');
   }
   return aiClient;
 };
@@ -24,22 +28,23 @@ export const generateBotReply = async (userMessage: string, history: { role: str
   try {
     const ai = getAIClient();
     
-    // Using the flash preview model for speed
-    const model = 'gemini-3-flash-preview';
+    // Using gemini-1.5-flash which is extremely fast and standard for chat
+    const model = ai.getGenerativeModel({ 
+      model: 'gemini-1.5-flash',
+      systemInstruction: SYSTEM_INSTRUCTION
+    });
     
-    const chat = ai.chats.create({
-      model: model,
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
+    const chat = model.startChat({
+      history: history,
+      generationConfig: {
         temperature: 0.7,
-      },
-      history: history // Pass previous history to maintain context
+      }
     });
 
-    const result = await chat.sendMessage({ message: userMessage });
-    return result.text;
+    const result = await chat.sendMessage(userMessage);
+    return result.response.text();
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "I apologize, I'm having trouble connecting to our scheduling system right now. Please try again in a moment.";
+    return "I apologize, I'm having trouble connecting to our systems right now. Please make sure the API key is set correctly.";
   }
 };

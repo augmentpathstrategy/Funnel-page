@@ -28,9 +28,9 @@ export const generateBotReply = async (userMessage: string, history: { role: str
   try {
     const ai = getAIClient();
     
-    // Using gemini-1.5-flash which is extremely fast and standard for chat
+    // Using gemini-1.5-flash-latest to ensure availability and avoid 404 errors in some regions
     const model = ai.getGenerativeModel({ 
-      model: 'gemini-1.5-flash',
+      model: 'gemini-1.5-flash-latest',
       systemInstruction: SYSTEM_INSTRUCTION
     });
     

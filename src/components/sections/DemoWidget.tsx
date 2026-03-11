@@ -159,7 +159,7 @@ export const DemoWidget: React.FC = () => {
             <div className="relative group">
               {/* Outer glow pulse ring */}
               {callStatus === 'idle' && (
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 via-green-500 to-emerald-400 rounded-full blur opacity-40 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 via-red-500 to-amber-500 rounded-full blur opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
               )}
               
               <button 
@@ -169,7 +169,7 @@ export const DemoWidget: React.FC = () => {
                   "relative text-sm font-semibold flex items-center gap-2 px-6 py-2.5 rounded-full transition-all duration-300",
                   callStatus === 'active' 
                     ? "bg-red-500/20 text-red-500 border border-red-500/50 hover:bg-red-500/30 shadow-[0_0_20px_rgba(239,68,68,0.4)]" 
-                    : "bg-white text-black hover:bg-gray-100 hover:scale-105 shadow-[0_0_15px_rgba(255,255,255,0.3)]",
+                    : "bg-gradient-to-r from-orange-600 to-red-600 text-white border border-orange-400/50 hover:scale-105 shadow-[0_0_20px_rgba(234,88,12,0.5)]",
                   callStatus === 'loading' && "opacity-50 cursor-not-allowed scale-100"
                 )}
               >

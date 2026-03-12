@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 
 // System instruction to simulate the agency bot
 const SYSTEM_INSTRUCTION = `
@@ -11,7 +11,7 @@ Your ultimate goal is to get their email address or phone number to schedule a c
 Do not act like a generic AI. Act like a helpful, efficient agency assistant.
 `;
 
-let aiClient: GoogleGenerativeAI | null = null;
+let aiClient: GoogleGenAI | null = null;
 
 export const getAIClient = () => {
   if (!aiClient) {
@@ -19,7 +19,8 @@ export const getAIClient = () => {
     if (!apiKey) {
       console.warn("Gemini API key is missing. Please add VITE_GEMINI_API_KEY to your Vercel Environment Variables.");
     }
-    aiClient = new GoogleGenerativeAI(apiKey || 'dummy-key-to-prevent-crash');
+    // Initialize the new GoogleGenAI SDK
+    aiClient = new GoogleGenAI({ apiKey: apiKey || 'dummy-key-to-prevent-crash' });
   }
   return aiClient;
 };
@@ -28,21 +29,26 @@ export const generateBotReply = async (userMessage: string, history: { role: str
   try {
     const ai = getAIClient();
     
-    // Using gemini-1.5-flash-8b which is highly available on the default v1beta endpoint
-    const model = ai.getGenerativeModel({ 
-      model: 'gemini-1.5-flash-8b',
-      systemInstruction: SYSTEM_INSTRUCTION
-    });
+    // Map history to the new format expected by the @google/genai SDK
+    const formattedHistory = history.map(h => ({
+      role: h.role,
+      parts: h.parts
+    }));
     
-    const chat = model.startChat({
-      history: history,
-      generationConfig: {
+    // Add the new user message to the end of the history array
+    const fullConversation = [...formattedHistory, { role: 'user', parts: [{ text: userMessage }] }];
+
+    // The new @google/genai SDK uses ai.models.generateContent
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview", // As specified by your documentation
+      contents: fullConversation,
+      config: {
+        systemInstruction: SYSTEM_INSTRUCTION,
         temperature: 0.7,
       }
     });
 
-    const result = await chat.sendMessage(userMessage);
-    return result.response.text();
+    return response.text;
   } catch (error) {
     console.error("Gemini API Error:", error);
     return "I apologize, I'm having trouble connecting to our systems right now. Please make sure the API key is set correctly.";

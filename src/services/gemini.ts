@@ -28,9 +28,9 @@ export const generateBotReply = async (userMessage: string, history: { role: str
   try {
     const ai = getAIClient();
     
-    // Using gemini-1.5-flash-latest to ensure availability and avoid 404 errors in some regions
+    // Using gemini-1.5-flash-8b which is highly available on the default v1beta endpoint
     const model = ai.getGenerativeModel({ 
-      model: 'gemini-1.5-flash-latest',
+      model: 'gemini-1.5-flash-8b',
       systemInstruction: SYSTEM_INSTRUCTION
     });
     

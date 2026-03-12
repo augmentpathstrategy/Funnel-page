@@ -8,15 +8,31 @@ import { generateBotReply } from '../../services/gemini';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export const DemoWidget: React.FC = () => {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: '1', role: MessageRole.MODEL, text: "Hi there! Welcome to AugmentPath. How can we help accelerate your growth today?" }
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('augmentpath_chat_memory') : null;
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        console.error('Failed to load chat memory');
+      }
+    }
+    return [
+      { id: '1', role: MessageRole.MODEL, text: "Hi there! Welcome to AugmentPath. How can we help accelerate your growth today?" }
+    ];
+  });
+  
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [callStatus, setCallStatus] = useState<'idle' | 'loading' | 'active'>('idle');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const vapiRef = useRef<any>(null);
+
+  // Save messages to local storage whenever they change to maintain continuous memory
+  useEffect(() => {
+    localStorage.setItem('augmentpath_chat_memory', JSON.stringify(messages));
+  }, [messages]);
 
   useEffect(() => {
     const pubKey = import.meta.env.VITE_VAPI_PUBLIC_KEY;

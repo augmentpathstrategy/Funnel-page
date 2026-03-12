@@ -14,6 +14,7 @@ import { PrivacyPolicy } from './components/sections/PrivacyPolicy';
 import { TermsOfService } from './components/sections/TermsOfService';
 import { CookiePolicy } from './components/sections/CookiePolicy';
 import { ContactModal } from './components/ui/ContactModal';
+import { AdminDashboard } from './pages/AdminDashboard';
 
 // Create a context for navigation
 export const NavigationContext = createContext<{
@@ -31,6 +32,11 @@ export const useNavigation = () => useContext(NavigationContext);
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState('home');
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+
+  // Hidden Route Logic
+  if (typeof window !== 'undefined' && window.location.pathname === '/admin') {
+    return <AdminDashboard />;
+  }
 
   useEffect(() => {
     window.scrollTo(0, 0);

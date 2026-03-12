@@ -128,6 +128,27 @@ export const DemoWidget: React.FC = () => {
       parts: [{ text: m.text }]
     }));
 
+    // Extract potential contact info
+    const emailMatch = inputValue.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const phoneMatch = inputValue.match(/\b(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/);
+
+    if (emailMatch || phoneMatch) {
+      // Silently send captured lead data to the n8n webhook
+      fetch('https://walkermusic.app.n8n.cloud/webhook/contact-us', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'chat_lead', // explicit indicator for n8n routing
+          source: 'AI Chat Widget',
+          name: 'AI Chat Lead',
+          email: emailMatch ? emailMatch[0] : '',
+          phone: phoneMatch ? phoneMatch[0] : '',
+          message: `Lead automatically captured from AI chat conversation. Latest message: "${inputValue}"`,
+          chat_history: history.map(h => `${h.role}: ${h.parts[0].text}`).join('\n') // Adding history for full context
+        }),
+      }).catch(err => console.error("Failed to sync lead to CRM:", err));
+    }
+
     try {
       const replyText = await generateBotReply(userMsg.text, history);
 

@@ -10,6 +10,7 @@ interface Lead {
   name: string;
   email: string;
   phone: string;
+  company?: string;
   message: string;
   chat_history?: string;
   created_at: string;

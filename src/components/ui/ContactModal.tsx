@@ -33,7 +33,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          type: 'contact_form', // explicit indicator for n8n routing
+          source: 'Contact Form',
+          ...formData
+        }),
       });
 
       if (!response.ok) {

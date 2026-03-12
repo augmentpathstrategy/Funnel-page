@@ -128,11 +128,19 @@ export const DemoWidget: React.FC = () => {
       parts: [{ text: m.text }]
     }));
 
-    // Extract potential contact info
-    const emailMatch = inputValue.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
-    const phoneMatch = inputValue.match(/\b(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/);
+    // Extract potential contact info from the current message
+    const emailMatch = userMsg.text.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
+    const phoneMatch = userMsg.text.match(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/);
 
     if (emailMatch || phoneMatch) {
+      console.log("Lead info detected in chat. Sending to webhook...");
+      
+      // Build the full context including this latest message
+      const fullHistoryStr = [
+        ...history.map(h => `${h.role}: ${h.parts[0].text}`),
+        `user: ${userMsg.text}`
+      ].join('\n');
+
       // Silently send captured lead data to the n8n webhook
       fetch('https://walkermusic.app.n8n.cloud/webhook/contact-us', {
         method: 'POST',
@@ -143,10 +151,12 @@ export const DemoWidget: React.FC = () => {
           name: 'AI Chat Lead',
           email: emailMatch ? emailMatch[0] : '',
           phone: phoneMatch ? phoneMatch[0] : '',
-          message: `Lead automatically captured from AI chat conversation. Latest message: "${inputValue}"`,
-          chat_history: history.map(h => `${h.role}: ${h.parts[0].text}`).join('\n') // Adding history for full context
+          message: `Lead automatically captured from AI chat conversation. Latest message: "${userMsg.text}"`,
+          chat_history: fullHistoryStr
         }),
-      }).catch(err => console.error("Failed to sync lead to CRM:", err));
+      })
+      .then(res => console.log("Webhook response status:", res.status))
+      .catch(err => console.error("Failed to sync lead to CRM:", err));
     }
 
     try {

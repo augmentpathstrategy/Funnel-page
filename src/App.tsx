@@ -13,7 +13,9 @@ import { Footer } from './components/ui/Footer';
 import { PrivacyPolicy } from './components/sections/PrivacyPolicy';
 import { TermsOfService } from './components/sections/TermsOfService';
 import { CookiePolicy } from './components/sections/CookiePolicy';
+import { ContactPage } from './components/sections/ContactPage';
 import { ContactModal } from './components/ui/ContactModal';
+import { CalModal } from './components/ui/CalModal';
 import { AdminDashboard } from './pages/AdminDashboard';
 
 // Create a context for navigation
@@ -21,17 +23,28 @@ export const NavigationContext = createContext<{
   currentPage: string;
   navigateTo: (page: string) => void;
   openContactModal: () => void;
+  openCalModal: () => void;
 }>({
   currentPage: 'home',
   navigateTo: () => {},
   openContactModal: () => {},
+  openCalModal: () => {},
 });
 
 export const useNavigation = () => useContext(NavigationContext);
 
 const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const path = window.location.pathname.replace('/', '');
+      if (['privacy', 'terms', 'cookies', 'contact'].includes(path)) {
+        return path;
+      }
+    }
+    return 'home';
+  });
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [isCalModalOpen, setIsCalModalOpen] = useState(false);
 
   // Hidden Route Logic
   if (typeof window !== 'undefined' && window.location.pathname === '/admin') {
@@ -39,6 +52,12 @@ const App: React.FC = () => {
   }
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const path = currentPage === 'home' ? '/' : `/${currentPage}`;
+      if (window.location.pathname !== path) {
+        window.history.pushState({}, '', path);
+      }
+    }
     window.scrollTo(0, 0);
   }, [currentPage]);
 
@@ -49,8 +68,11 @@ const App: React.FC = () => {
 
   const openContactModal = () => setIsContactModalOpen(true);
   const closeContactModal = () => setIsContactModalOpen(false);
+  
+  const openCalModal = () => setIsCalModalOpen(true);
+  const closeCalModal = () => setIsCalModalOpen(false);
 
-  const contextValue = { currentPage, navigateTo, openContactModal };
+  const contextValue = { currentPage, navigateTo, openContactModal, openCalModal };
 
   // Privacy Policy Page
   if (currentPage === 'privacy') {
@@ -64,6 +86,7 @@ const App: React.FC = () => {
           </main>
           <Footer />
           <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+          <CalModal isOpen={isCalModalOpen} onClose={closeCalModal} />
         </div>
       </NavigationContext.Provider>
     );
@@ -81,6 +104,7 @@ const App: React.FC = () => {
           </main>
           <Footer />
           <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+          <CalModal isOpen={isCalModalOpen} onClose={closeCalModal} />
         </div>
       </NavigationContext.Provider>
     );
@@ -98,6 +122,25 @@ const App: React.FC = () => {
           </main>
           <Footer />
           <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+          <CalModal isOpen={isCalModalOpen} onClose={closeCalModal} />
+        </div>
+      </NavigationContext.Provider>
+    );
+  }
+
+  // Contact Page
+  if (currentPage === 'contact') {
+    return (
+      <NavigationContext.Provider value={contextValue}>
+        <div className="min-h-screen bg-background text-white selection:bg-white/20">
+          <Background />
+          <Navbar />
+          <main className="relative z-10">
+            <ContactPage />
+          </main>
+          <Footer />
+          <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+          <CalModal isOpen={isCalModalOpen} onClose={closeCalModal} />
         </div>
       </NavigationContext.Provider>
     );
@@ -138,6 +181,7 @@ const App: React.FC = () => {
 
         <Footer />
         <ContactModal isOpen={isContactModalOpen} onClose={closeContactModal} />
+        <CalModal isOpen={isCalModalOpen} onClose={closeCalModal} />
       </div>
     </NavigationContext.Provider>
   );

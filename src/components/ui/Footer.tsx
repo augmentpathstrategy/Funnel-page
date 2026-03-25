@@ -152,7 +152,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm">© 2024 AugmentPath Inc. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">© 2026 AUGMENTPATH STRATEGY LLC. All rights reserved.</p>
           <div className="flex gap-8">
             <a href="#" onClick={handleLogoClick} className="text-sm text-gray-500 hover:text-white transition-colors">Sitemap</a>
             <a href="#" onClick={handleLogoClick} className="text-sm text-gray-500 hover:text-white transition-colors">Accessibility</a>
@@ -168,8 +168,8 @@ const FooterLink = ({ href, children, isNavigation = false }: { href: string, ch
 
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (href === '#contact') {
-      openContactModal();
+    if (href === '#contact' || href === 'contact') {
+      navigateTo('contact');
       return;
     }
     

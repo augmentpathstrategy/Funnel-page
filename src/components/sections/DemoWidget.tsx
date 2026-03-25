@@ -300,23 +300,30 @@ export const DemoWidget: React.FC = () => {
           <div ref={messagesEndRef} />
         </div>
 
-        <form onSubmit={handleSendMessage} className="p-4 bg-surfaceHighlight border-t border-white/10 flex gap-2">
-          <input
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Type a message as a lead..."
-            className="flex-1 bg-black/40 border border-white/10 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-white/30 transition-colors placeholder:text-gray-600"
-          />
-          <Button
-            type="submit"
-            size="sm"
-            className="w-10 h-10 p-0 rounded-full bg-white hover:bg-gray-200 text-black border-none"
-            disabled={!inputValue.trim() || isTyping}
-          >
-            <Send size={16} />
-          </Button>
-        </form>
+        <div className="bg-surfaceHighlight border-t border-white/10">
+          <form onSubmit={handleSendMessage} className="p-4 flex gap-2">
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="Type a message as a lead..."
+              className="flex-1 bg-black/40 border border-white/10 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-white/30 transition-colors placeholder:text-gray-600"
+            />
+            <Button
+              type="submit"
+              size="sm"
+              className="w-10 h-10 p-0 rounded-full bg-white hover:bg-gray-200 text-black border-none"
+              disabled={!inputValue.trim() || isTyping}
+            >
+              <Send size={16} />
+            </Button>
+          </form>
+          <div className="px-6 pb-4">
+            <p className="text-[10px] text-gray-500 leading-relaxed text-center">
+              By providing your phone number, you agree to receive text messages from AUGMENTPATH STRATEGY LLC. Message and data rates may apply. Reply STOP to opt out.
+            </p>
+          </div>
+        </div>
       </motion.div>
     </div>
   );

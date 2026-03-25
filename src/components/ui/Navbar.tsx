@@ -22,7 +22,7 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
     
     if (targetId === 'contact') {
-      openContactModal();
+      navigateTo('contact');
       return;
     }
 

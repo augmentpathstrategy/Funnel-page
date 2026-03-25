@@ -16,11 +16,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     company: '',
     message: ''
   });
+  const [smsOptIn, setSmsOptIn] = useState(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSmsOptIn(e.target.checked);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -165,6 +170,22 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/30 transition-colors resize-none"
                       placeholder="How can we help you?"
                     />
+                  </div>
+
+                  <div className="space-y-3">
+                    <label className="flex items-start gap-3 cursor-pointer group">
+                      <div className="relative flex items-center mt-1">
+                        <input
+                          type="checkbox"
+                          checked={smsOptIn}
+                          onChange={handleCheckboxChange}
+                          className="peer h-4 w-4 rounded border-white/10 bg-black/40 text-blue-500 focus:ring-0 focus:ring-offset-0 transition-colors cursor-pointer"
+                        />
+                      </div>
+                      <span className="text-xs text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">
+                        By providing your phone number, you agree to receive text messages from AUGMENTPATH STRATEGY LLC. Message and data rates may apply. Reply STOP to opt out.
+                      </span>
+                    </label>
                   </div>
 
                   {status === 'error' && (

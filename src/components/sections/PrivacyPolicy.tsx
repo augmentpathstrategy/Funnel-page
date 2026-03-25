@@ -77,10 +77,10 @@ export const PrivacyPolicy: React.FC = () => {
               className="bg-white/[0.03] border border-white/10 rounded-2xl p-8 backdrop-blur-sm"
             >
               <p className="text-gray-300 leading-relaxed mb-4">
-                Augmentpath Strategy ("we," "our," or "us") respects your privacy and is committed to protecting the personal information of our clients ("Clients") and their end-customers ("End-Users"). This Privacy Policy explains how we collect, use, and safeguard data when you use our AI-driven lead management services across various communication channels (SMS, Email, Social Media).
+                AUGMENTPATH STRATEGY LLC, doing business as Surface Ops Pressure Washing ("we," "our," or "us"), respects your privacy and is committed to protecting the personal information of our clients ("Clients") and their end-customers ("End-Users"). This Privacy Policy explains how we collect, use, and safeguard data when you use our AI-driven lead management services across various communication channels (SMS, Email, Social Media).
               </p>
               <p className="text-gray-300 leading-relaxed text-sm">
-                <strong>Scope:</strong> This policy applies to all services provided by AugmentPath Strategy, including the Digital Foundation Setup, The Auto-Receptionist, The Virtual Manager, and Enterprise plans.
+                <strong>Scope:</strong> This policy applies to all services provided by AUGMENTPATH STRATEGY LLC, including the Digital Foundation Setup, The Auto-Receptionist, The Virtual Manager, and Enterprise plans.
               </p>
             </motion.div>
 
@@ -309,7 +309,7 @@ export const PrivacyPolicy: React.FC = () => {
                   </li>
                 </ul>
                 <p className="mt-6 pt-6 border-t border-white/10">
-                  To exercise these rights, please contact us at <a href="mailto:jilshakofficial@gmail.com" className="text-blue-400 hover:text-blue-300 transition-colors">jilshakofficial@gmail.com</a>
+                  To exercise these rights, please contact us at <a href="mailto:ceo@augmentpathstrategy.com" className="text-blue-400 hover:text-blue-300 transition-colors">ceo@augmentpathstrategy.com</a>
                 </p>
               </div>
             </motion.div>
@@ -326,9 +326,15 @@ export const PrivacyPolicy: React.FC = () => {
                   If you have questions about this Privacy Policy, please contact us:
                 </p>
                 <div className="space-y-2">
-                  <p><strong className="text-white">AugmentPath Strategy LLC</strong></p>
+                  <p><strong className="text-white">AUGMENTPATH STRATEGY LLC</strong></p>
                   <p>
-                    <strong>Email:</strong> <a href="mailto:juan.augmentpathstrategy@gmail.com" className="text-blue-400 hover:text-blue-300 transition-colors">juan.augmentpathstrategy@gmail.com</a>
+                    <strong>Address:</strong> 5900 BALCONES DRIVE STE 100, AUSTIN, TX 78731
+                  </p>
+                  <p>
+                    <strong>EIN:</strong> 41-4132784
+                  </p>
+                  <p>
+                    <strong>Email:</strong> <a href="mailto:ceo@augmentpathstrategy.com" className="text-blue-400 hover:text-blue-300 transition-colors">ceo@augmentpathstrategy.com</a>
                   </p>
                   <p>
                     <strong>Website:</strong> <a href="https://www.augmentpathstrategy.com" className="text-blue-400 hover:text-blue-300 transition-colors">www.augmentpathstrategy.com</a>
